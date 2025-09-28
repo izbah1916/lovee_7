@@ -1,0 +1,31 @@
+plugins {
+    id 'application'
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+application {
+    mainClass = 'org.ren1kron.ClientMain'
+    applicationDefaultJvmArgs = ["-Dfile.encoding=UTF-8"]
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    implementation project(':common')
+}
+
+// Компиляция в UTF-8
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+shadowJar {
+    archiveBaseName.set('client')
+    archiveClassifier.set('all')
+    archiveVersion.set('')
+}
